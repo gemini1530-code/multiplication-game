@@ -218,7 +218,7 @@ const carryCnt=(a,b)=>{if(b<10){let c=0,n=0;for(const d of dg(a).reverse()){cons
 function g3(k){let a,b,t=TR,n=0;do{b=k===0?R(2,4):k===1?R(2,9):R(4,9);a=t===0?R(101,399):R(101,999);if(k===0){const ds=dg(a);if(ds.some(x=>x*b>9)){n++;continue}}if(a%10===0)continue;if(k===0?false:k===1?carryCnt(a,b)!==1:carryCnt(a,b)<2)continue;return[a,b]}while(n<4000);return[213,3]}
 function g22(k){let a,b,t=TR,n=0;while(n++<4000){a=t===0?R(12,29):t===1?R(12,49):R(21,89);b=t===0?R(11,19):t===1?R(11,39):R(21,79);if(a%10===0||b%10===0)continue;const c=carryCnt(a,b);if(k===1?c===1:c>=2)return[a,b]}return k===1?[23,14]:[47,38]}
 const dg=n=>String(n).split('').map(Number);
-const C={hero:{lines:['안녕! 나는 우주 탐험대 여우야! 같이 별을 모으러 가자!','나는 여우 우주인이야! 곱셈을 풀 때마다 로켓이 더 멀리 날아가!','틀려도 괜찮아! 여우는 실수하면서 더 똑똑해진단다.','어려우면 힌트를 눌러 봐. 나는 네 편이야!','한 코스만 더 해 볼까? 별이 기다리고 있어!','천천히, 정확하게! 우주선은 서두르지 않아도 도착해.','오늘도 반가워! 나는 여우 대장이야!'],first:['처음이구나! 나는 여우야. 1코스부터 같이 출발하자!'],done:['모든 코스를 끝냈어! 너는 이제 곱셈 대장이야!'],mid:(n,r)=>`벌써 ${n}코스를 지났어! 마지막까지 ${r}코스만 더 가면 돼!`},key:'uju-mult-v2',title:'곱셈 우주 탐험',coinName:'연료',shopName:'우주 정거장 상점',subject:'곱셈',hat:'helmet',hello:'출발 준비 완료! 같이 가자!',fxc:['#ffd166','#2ee6b6','#ff6b9a','#5aa9ff','#fff'],
+const C={hero:{lines:['안녕! 나는 우주 탐험대 여우야! 같이 별을 모으러 가자!','나는 여우 우주인이야! 곱셈을 풀 때마다 로켓이 더 멀리 날아가!','틀려도 괜찮아! 여우는 실수하면서 더 똑똑해진단다.','어려우면 힌트를 눌러 봐. 나는 네 편이야!','한 코스만 더 해 볼까? 별이 기다리고 있어!','천천히, 정확하게! 우주선은 서두르지 않아도 도착해.','오늘도 반가워! 나는 여우 대장이야!'],first:['처음이구나! 나는 여우야. 1코스부터 같이 출발하자!'],done:['모든 코스를 끝냈어! 너는 이제 곱셈 대장이야!'],mid:(n,r)=>`벌써 ${n}코스를 지났어! 마지막까지 ${r}코스만 더 가면 돼!`},key:'uju-mult-v3',title:'곱셈 우주 탐험',coinName:'연료',shopName:'우주 정거장 상점',subject:'곱셈',hat:'helmet',hello:'출발 준비 완료! 같이 가자!',fxc:['#ffd166','#2ee6b6','#ff6b9a','#5aa9ff','#fff'],
  stages:[
  {name:'세 자리 × 한 자리 ①',sub:'올림이 없는 경우 · 213 × 3',coin:10,h:200,gen(){return g3(0)},types:['vert','split','meteor','story']},
  {name:'세 자리 × 한 자리 ②',sub:'올림이 한 번 있는 경우 · 324 × 3',coin:12,h:35,gen(){return g3(1)},types:['vert','split','meteor','story']},
@@ -399,7 +399,7 @@ function abilitySolved(G,c){const d=chOf(S.friend);let note='',x=c;
  return[x,note]}
 /* ---------- 클라우드 저장 (Firestore REST, 3분마다 + 주요 순간) ---------- */
 var cloudDirty=0,cloudBusy=0,cloudVerified=false,cloudHold=false,pickBusy=false;
-const CLOUD={pid:'multigame-949d1',key:'AIzaSyBu18rINEf4s4GRdlAsBoVFmKo0r7UAxRU',gid:C.key.indexOf('mult')>=0?'mult':'frac'};
+const CLOUD={pid:'multigame-949d1',key:'AIzaSyBu18rINEf4s4GRdlAsBoVFmKo0r7UAxRU',gid:C.key.indexOf('mult')>=0?'multb':'frac'};
 const cloudUrl=(cls,no)=>`https://firestore.googleapis.com/v1/projects/${CLOUD.pid}/databases/(default)/documents/saves/${CLOUD.gid}_c${cls}n${no}`;
 async function cloudGet(cls,no){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6000);try{const r=await fetch(cloudUrl(cls,no)+'?key='+CLOUD.key,{signal:ac.signal});if(r.status===404)return{none:true};if(!r.ok)return null;const j=await r.json(),f=j.fields||{};return{t:+((f.t&&f.t.integerValue)||0),d:JSON.parse(f.d.stringValue)}}catch(e){return null}finally{clearTimeout(tm)}}
 async function cloudPush(reset){if(!S.no||!S.cls)return;if(!cloudDirty&&!reset)return;if(cloudBusy&&!reset)return;if(cloudHold&&!reset)return;
