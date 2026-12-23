@@ -206,7 +206,7 @@ table{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);borde
 .tkn{font-family:Jua,sans-serif;font-size:60px;line-height:1;color:#2fbf9b;margin:6px 0}.tkn.hot{color:#e63950;animation:tkp 1s infinite}@keyframes tkp{50%{transform:scale(1.2)}}
 .tkbar{height:14px;border-radius:9px;background:#eee;overflow:hidden;margin:4px 0 10px}.tkbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd166,#ff6b9a)}
 .tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tkgrid button{background:#fff;border:3px solid #e6e1f5;border-radius:16px;padding:8px 6px;min-height:84px;font-size:17px;color:inherit;box-shadow:0 4px 0 #e6e1f5;font-family:Jua,sans-serif}.tkgrid button b{display:block;font-weight:400;font-size:19px}.tkgrid button small{display:block;font-family:'Gowun Dodum',sans-serif;font-size:12px;opacity:.75;line-height:1.25;margin-top:2px}.tkgrid button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6e1f5}
-</style></head><body>
+.teach{display:none!important}</style></head><body>
 <header class="top"><div class="brand"><span class="tt">곱셈 우주 탐험</span><small id="lvTitle"></small></div><div class="lv"><b class="jua" id="lvn">Lv.1</b><div class="xp"><i id="xpf"></i></div></div><div class="pill coin" id="coin"></div><button class="pill" id="codePill"></button><button class="pill" id="shopBtn">상점</button><button class="pill" id="musicBtn"></button><button class="pill" id="muteBtn"></button></header>
 <main id="home" class="wrap"><div class="card scene" id="scene"></div><div class="tabs" id="tabs" role="tablist"></div><div id="tabBody"></div><div class="teach"><button id="unl">선생님: 모든 코스 열기</button><select id="bonusSel" aria-label="보너스 스테이지 간격"><option value="10">보너스 10문제마다</option><option value="20">보너스 20문제마다</option><option value="30">보너스 30문제마다</option><option value="0">보너스 끄기</option></select><button id="bonusTest">보너스 미리보기</button><button id="guideBtn">5일 진도 안내</button><button id="coinGift">코인 +10000 · 레벨 20 (점검용)</button><button id="rst">기록 초기화</button></div></main>
 <main id="play" class="wrap" hidden></main>
@@ -431,7 +431,7 @@ const ACH=[
  ['dex8','친구 부자','친구 8종 만나기',60,()=>Object.keys(S.seen).length>=8],['dexall','도감 완성','모든 친구 만나기',200,()=>Object.keys(S.seen).length>=C.cust.length],
  ['rare','반짝 친구','희귀 친구 만나기',100,()=>C.cust.some(c=>c.rare&&S.seen[c.k])],['dec5','꾸미기 장인','꾸미기 5개',80,()=>S.decor.length>=5],['days5','개근상','5일 놀러 오기',100,()=>S.att>=5],['bon3','보너스 사냥꾼','보너스 스테이지 3번',100,()=>S.bonusN>=3],['bon10','보너스 왕','보너스 스테이지 10번',250,()=>S.bonusN>=10]].concat(C.ach||[]);
 const INFN=50;
-const giftCoins=()=>{try{const u=new URLSearchParams(location.search);if(!u.has('teacher')||!u.has('coins')||!S.no||!S.cls)return;const k=S.cls+'-'+S.no;if(window.__gift===k)return;window.__gift=k;const n=Math.min(parseInt(u.get('coins'))||0,999999);if(n>S.coins){S.coins=n;save()}}catch(e){}};
+const giftCoins=()=>{return;try{const u=new URLSearchParams(location.search);if(!u.has('teacher')||!u.has('coins')||!S.no||!S.cls)return;const k=S.cls+'-'+S.no;if(window.__gift===k)return;window.__gift=k;const n=Math.min(parseInt(u.get('coins'))||0,999999);if(n>S.coins){S.coins=n;save()}}catch(e){}};
 let INFSET=null;const uhash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
 const usedHas=(G,k)=>{k=uhash(k);if(G.inf){if(!INFSET)INFSET=new Set(S.infUsed||[]);return INFSET.has(k)}return(G.used=G.used||new Set()).has(k)};
 const usedAdd=(G,k)=>{k=uhash(k);if(G.inf){if(!INFSET)INFSET=new Set(S.infUsed||[]);INFSET.add(k);S.infUsed=[...INFSET].slice(-700);if(INFSET.size>700)INFSET=new Set(S.infUsed)}else(G.used=G.used||new Set()).add(k)};
@@ -797,4 +797,4 @@ GAMES.scale={n:'보물 저울',d:'두 곱셈식 중 어느 쪽이 더 무거울�
 
 hud();show("home");codeModal(true);
 
-</script><script>(function(){try{var t=document.querySelector('.teach');if(!t)return;var on=function(v){t.classList.toggle('on',v);try{sessionStorage.setItem('tch',v?'1':'')}catch(e){}};try{if(/[?&]teacher/.test(location.search)||sessionStorage.getItem('tch'))on(true)}catch(e){}var h=document.querySelector('.brand .tt')||document.querySelector('h1'),n=0,tm;if(h)h.addEventListener('click',function(){n++;clearTimeout(tm);tm=setTimeout(function(){n=0},2500);if(n>=7){n=0;on(!t.classList.contains('on'))}})}catch(e){}})();</script></body></html>
+</script></body></html>
