@@ -122,7 +122,9 @@ table{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);borde
 
 .mach .eqs{font-family:Jua;font-size:28px;color:var(--on);margin:0 2px}
 
-.hbub{position:absolute;left:4%;top:5%;max-width:62%;background:#fff;color:#333;border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.18);z-index:2;cursor:pointer;font-family:inherit}.hbub:after{content:'';position:absolute;left:22px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}.hbub.pop{animation:hpop .35s ease-out}@keyframes hpop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}.praise{background:rgba(255,209,102,.28);border-radius:14px;padding:8px 10px;margin:6px 0;text-align:center;line-height:1.5}.praise b{display:block}
+.hbub{position:relative;width:fit-content;max-width:92%;margin:0 0 12px 8px;background:#fff;color:#333;border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.18);z-index:2;cursor:pointer;font-family:inherit}.hbub:after{content:'';position:absolute;left:46px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}.hbub.pop{animation:hpop .35s ease-out}@keyframes hpop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}.praise{background:rgba(255,209,102,.28);border-radius:14px;padding:8px 10px;margin:6px 0;text-align:center;line-height:1.5}.praise b{display:block}
+
+.it.inf{background:linear-gradient(90deg,rgba(255,209,102,.22),rgba(255,255,255,0));border-radius:12px}
 
 .eq{font-family:Jua;font-size:38px;text-align:center;color:var(--pink)}
 .q{font-family:Jua;font-size:22px;text-align:center;margin:6px 0}
@@ -237,6 +239,17 @@ const C={hero:{lines:['안녕! 나는 우주 탐험대 여우야! 같이 별을 
  advice:{split:'몇십·몇백을 먼저 곱하고 마지막에 더하는 순서를 천천히 확인해 보세요.',vert:'일의 자리부터 곱하고 올림 수를 다음 자리에 꼭 더해요. 연습 모드의 힌트를 써 보세요.',meteor:'빨리 답하려다 틀려요. 먼저 대략 몇 정도인지 어림해 보세요.',story:'문장에서 "한 봉지에 몇 개씩, 몇 봉지"를 찾아 곱셈식을 세워 보세요.'},
  mpool:{vert:{n:'세로셈 미션 4개 풀기',g:4,rw:40},meteor:{n:'운석 슛 미션 3번 하기',g:3,rw:40},split:{n:'쪼개서 곱하기 4개 풀기',g:4,rw:40}},
  ach:[['met10','운석 사냥꾼','운석 슛 미션 10번',80,()=>kstat('meteor').n>=10],['vert20','세로셈 달인','세로셈 미션 20번',100,()=>kstat('vert').n>=20]],
+ infShop:[
+  {k:'i1',i:1,n:'별똥별 소나기',p:10,d:'밤하늘에 별똥별이 반짝 흘러가요.'},
+  {k:'i2',i:2,n:'반짝 UFO',p:10,d:'꼬마 UFO가 정거장 위에 놀러 왔어요.'},
+  {k:'i3',i:3,n:'은하수 소용돌이',p:12,d:'보랏빛 은하수가 빙글빙글 돌아요.'},
+  {k:'i4',i:4,n:'오로라 커튼',p:14,d:'초록·분홍 오로라가 하늘을 물들여요.'},
+  {k:'i5',i:5,n:'우주 고래',p:14,d:'별 사이를 헤엄치는 아기 고래예요.'},
+  {k:'i6',i:6,n:'나만의 별자리',p:16,d:'내 이름을 딴 별자리가 떠올라요.'},
+  {k:'i7',i:7,n:'반짝 인공위성',p:16,d:'태양광 날개를 단 인공위성이에요.'},
+  {k:'i8',i:8,n:'우주 보물상자',p:18,d:'별빛이 새어 나오는 보물상자예요.'},
+  {k:'i9',i:9,n:'황금 로켓',p:18,d:'로켓이 번쩍번쩍 황금빛으로 변해요!'},
+  {k:'i10',i:10,n:'우주 폭죽 쇼',p:20,d:'무한 모드 정복을 축하하는 우주 폭죽이에요.'}],
  scene(){const d=S.decor,h=k=>d.includes(k);let st='';for(let i=0;i<40;i++)st+=`<circle cx="${(i*97)%600}" cy="${(i*53)%190}" r="${i%4===0?2:1.2}" fill="#fff" opacity="${.45+(i%3)*.2}"/>`;
   const nana=`<g><path d="M150 232Q196 226 204 190Q214 214 186 250Q168 258 150 252Z" fill="#f08a4b" stroke="#c9692d" stroke-width="3"/><path d="M196 200Q205 196 206 188Q214 210 198 226Z" fill="#fff"/>
   <rect x="86" y="196" width="68" height="62" rx="14" fill="#cfd6ec" stroke="#a9b3d6" stroke-width="3"/><rect x="92" y="190" width="56" height="70" rx="22" fill="#f4f6ff" stroke="#b8c0e0" stroke-width="3"/>
@@ -248,9 +261,19 @@ const C={hero:{lines:['안녕! 나는 우주 탐험대 여우야! 같이 별을 
   return`<svg viewBox="0 0 600 270" role="img" aria-label="우주 정거장"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1240"/><stop offset="1" stop-color="#3a2a8c"/></linearGradient>${fl}</defs><rect width="600" height="270" fill="url(#sk)"/>${st}
   <circle cx="520" cy="70" r="44" fill="#ff9a62"/><circle cx="505" cy="58" r="9" fill="#ffb98a"/><circle cx="535" cy="84" r="6" fill="#ffb98a"/>${h('ring')?'<ellipse cx="520" cy="70" rx="78" ry="15" fill="none" stroke="#ffd9a8" stroke-width="6" transform="rotate(-18 520 70)"/>':''}
   <circle cx="90" cy="60" r="24" fill="#8ad7ff"/><circle cx="82" cy="54" r="5" fill="#bdeaff"/>${h('moon')?'<circle cx="220" cy="50" r="22" fill="#fff3c4"/><ellipse cx="214" cy="40" rx="3" ry="9" fill="#e8d58a"/><ellipse cx="224" cy="40" rx="3" ry="9" fill="#e8d58a"/><circle cx="214" cy="52" r="2" fill="#5a4a1a"/><circle cx="226" cy="52" r="2" fill="#5a4a1a"/>':''}
+
+  ${h('i4')?'<path d="M110 26Q200 2 290 28T490 20" stroke="#2ee6b6" stroke-width="18" fill="none" opacity=".34"/><path d="M130 42Q220 18 300 44T480 36" stroke="#ff6b9a" stroke-width="12" fill="none" opacity=".3"/><path d="M150 14Q240 -4 320 16T470 8" stroke="#a98bff" stroke-width="10" fill="none" opacity=".3"/>':''}
+  ${h('i6')?'<path d="M18 26L40 12L66 18L84 10L106 24" stroke="#fff3b0" stroke-width="1.6" fill="none" opacity=".75"/>'+[[18,26],[40,12],[66,18],[84,10],[106,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff3b0" opacity=".3"/><circle cx="${x}" cy="${y}" r="2.8" fill="#fff8d0"/>`).join(''):''}
+  ${h('i5')?'<g><path d="M124 40Q108 40 104 26Q118 30 130 34ZM124 42Q108 44 106 56Q118 50 130 44Z" fill="#6fb7ff"/><ellipse cx="152" cy="40" rx="30" ry="14" fill="#6fb7ff"/><path d="M128 46Q152 58 180 46Q160 52 128 46Z" fill="#d6ecff"/><circle cx="170" cy="36" r="2.4" fill="#1d2147"/><path d="M164 26Q160 14 154 12M164 26Q168 14 176 12" stroke="#bdeaff" stroke-width="3" fill="none" stroke-linecap="round"/></g>':''}
+  ${h('i1')?[[436,22],[418,60],[392,38]].map(([x,y],i)=>`<g><path d="M${x} ${y}L${x-46+i*6} ${y+30}" stroke="#ffd166" stroke-width="5" opacity=".5" stroke-linecap="round"/><path d="M${x} ${y}L${x-30+i*4} ${y+20}" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5.5" fill="#fff8d0"/></g>`).join(''):''}
+  ${h('i2')?'<g><ellipse cx="245" cy="106" rx="30" ry="9" fill="#b8c4ff" stroke="#1d2147" stroke-width="3"/><path d="M227 103Q245 76 263 103Z" fill="#8ad7ff" stroke="#1d2147" stroke-width="3"/><circle cx="228" cy="108" r="3" fill="#ffd166"/><circle cx="245" cy="112" r="3" fill="#ff6b9a"/><circle cx="262" cy="108" r="3" fill="#2ee6b6"/><path d="M232 114L220 142H270L258 114Z" fill="#fff3b0" opacity=".25"/></g>':''}
+  ${h('i3')?'<g transform="translate(428,125)"><circle r="30" fill="#7b5cff" opacity=".26"/><path d="M0 0Q14 -6 22 4Q26 18 8 26Q-14 30 -26 12Q-34 -10 -14 -24Q10 -34 28 -16" stroke="#e7d9ff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M0 0Q-12 6 -20 -2Q-24 -14 -10 -20" stroke="#ff9ad5" stroke-width="3" fill="none" stroke-linecap="round"/><circle r="5" fill="#fff3b0"/><circle cx="20" cy="-18" r="1.8" fill="#fff"/><circle cx="-24" cy="8" r="1.8" fill="#fff"/></g>':''}
+  ${h('i10')?[...Array(12)].map((_,i)=>{const a=i*Math.PI/6,c=['#ff6b9a','#ffd166','#2ee6b6','#8ad7ff'][i%4],x=225,y=168;return`<path d="M${(x+Math.cos(a)*9).toFixed(1)} ${(y+Math.sin(a)*9).toFixed(1)}L${(x+Math.cos(a)*27).toFixed(1)} ${(y+Math.sin(a)*27).toFixed(1)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="${(x+Math.cos(a)*32).toFixed(1)}" cy="${(y+Math.sin(a)*32).toFixed(1)}" r="2.6" fill="${c}"/>`}).join('')+'<circle cx="225" cy="168" r="5" fill="#fff8d0"/>':''}
+  ${h('i7')?'<g transform="translate(560,148) rotate(-20)"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#cfd6ff" stroke="#1d2147" stroke-width="2.5"/><rect x="-34" y="-5" width="22" height="10" fill="#5aa9ff" stroke="#1d2147" stroke-width="2"/><rect x="12" y="-5" width="22" height="10" fill="#5aa9ff" stroke="#1d2147" stroke-width="2"/><path d="M0 -8V-18" stroke="#1d2147" stroke-width="2"/><circle cy="-20" r="3" fill="#ff6b9a"/></g>':''}
+  ${h('i8')?'<g><rect x="568" y="234" width="30" height="20" rx="3" fill="#b0702f" stroke="#6b3f14" stroke-width="2.5"/><path d="M568 238Q583 222 598 238Z" fill="#d38b3d" stroke="#6b3f14" stroke-width="2.5"/><rect x="580" y="236" width="6" height="8" fill="#ffd166" stroke="#c99b2b"/><path d="M583 212l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z" fill="#fff3b0"/></g>':''}
   <ellipse cx="300" cy="275" rx="380" ry="62" fill="#7b7fb3"/><ellipse cx="120" cy="252" rx="26" ry="6" fill="#6a6ea3"/><ellipse cx="480" cy="256" rx="30" ry="7" fill="#6a6ea3"/>
   <g transform="translate(330,0)">${h('flag')?'<path d="M0 34V0" stroke="#fff" stroke-width="3"/><path d="M0 0L30 9L0 18Z" fill="#ff6b9a"/>':''}
-   <path d="M0 34C32 66 36 130 30 196H-30C-36 130 -32 66 0 34Z" fill="#fff" stroke="#1d2147" stroke-width="4"/><path d="M-32 120H32" stroke="#ff6b9a" stroke-width="10"/><circle cx="0" cy="92" r="17" fill="#5aa9ff" stroke="#1d2147" stroke-width="4"/><circle cx="-5" cy="87" r="5" fill="#fff" opacity=".7"/>
+   <path d="M0 34C32 66 36 130 30 196H-30C-36 130 -32 66 0 34Z" fill="${h('i9')?'#ffd36a':'#fff'}" stroke="#1d2147" stroke-width="4"/><path d="M-32 120H32" stroke="#ff6b9a" stroke-width="10"/><circle cx="0" cy="92" r="17" fill="#5aa9ff" stroke="#1d2147" stroke-width="4"/><circle cx="-5" cy="87" r="5" fill="#fff" opacity=".7"/>
    <path d="M-30 150L${h('wing')?-74:-52} 206L-30 194Z" fill="#ff6b9a" stroke="#1d2147" stroke-width="4"/><path d="M30 150L${h('wing')?74:52} 206L30 194Z" fill="#ff6b9a" stroke="#1d2147" stroke-width="4"/>
    <path d="M-18 196Q0 250 18 196Z" fill="url(#fg)"/>${h('lights')?[60,80,150].map((y,i)=>`<circle cx="${i%2?-22:22}" cy="${y+10}" r="4" fill="${['#ffd166','#2ee6b6','#ff6b9a'][i]}"/>`).join(''):''}</g>
   ${h('dish')?'<path d="M404 236L420 206L436 236Z" fill="#cfd6ff" stroke="#1d2147" stroke-width="3"/><path d="M404 204Q420 186 436 204Q420 214 404 204Z" fill="#fff" stroke="#1d2147" stroke-width="3"/>':''}
@@ -436,8 +459,8 @@ let INFSET=null;const uhash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+
 const usedHas=(G,k)=>{k=uhash(k);if(G.inf){if(!INFSET)INFSET=new Set(S.infUsed||[]);return INFSET.has(k)}return(G.used=G.used||new Set()).has(k)};
 const usedAdd=(G,k)=>{k=uhash(k);if(G.inf){if(!INFSET)INFSET=new Set(S.infUsed||[]);INFSET.add(k);S.infUsed=[...INFSET].slice(-700);if(INFSET.size>700)INFSET=new Set(S.infUsed)}else(G.used=G.used||new Set()).add(k)};
 const INFMAX=10;
-for(let k=1;k<=INFMAX;k++)ACH.push(['run'+k,'무한 모드 '+k+'회','무한 모드 50문제를 끝까지 풀기 · '+k+'번째',30,()=>(S.infRuns||0)>=k]);
-function checkAch(){ACH.forEach(([id,n,,rw,t])=>{if(!S.ach[id]&&t()){S.ach[id]=1;S.coins+=rw;toast(`업적 달성: ${n} (+${rw})`);beep(true)}})}
+for(let k=1;k<=INFMAX;k++)ACH.push(['run'+k,'무한 모드 '+k+'회','무한 모드 50문제를 끝까지 풀기 · '+k+'번째 · 전용 아이템이 열려요',0,()=>(S.infRuns||0)>=k]);
+function checkAch(){ACH.forEach(([id,n,,rw,t])=>{if(!S.ach[id]&&t()){S.ach[id]=1;S.coins+=rw;toast(rw?`업적 달성: ${n} (+${rw})`:`업적 달성: ${n}`);beep(true)}})}
 function addXP(n){const a=lvInfo().l;S.xp+=n;const b=lvInfo().l;if(b>a){fanfare();toast(`레벨 업! Lv.${b} ${titleOf(b)}`);rain(40);const un=C.cust.filter(c=>c.lv===b);if(un.length)toast('새 친구가 올 수 있어요!');checkAch()}}
 /* ---------- 풀이 기록 · 정답 · 실수 ---------- */
 const stat=id=>S.st[id]||(S.st[id]={n:0,p:0,m:0}),kstat=k=>S.kinds[k]||(S.kinds[k]={n:0,m:0});
@@ -486,13 +509,13 @@ function abilitySolved(G,c){const d=chOf(S.friend);let note='',x=c;
  else if(d.ab==='heal'&&G.streak%10===0){if((G.shield||0)>0){x+=2;note='코인 +2'}else{G.shield=1;note='방패 +1'}}
  return[x,note]}
 /* ---------- 클라우드 저장 (Firestore REST, 3분마다 + 주요 순간) ---------- */
-var cloudDirty=0,cloudBusy=0,cloudVerified=false,cloudHold=false,pickBusy=false;
+var offNew=false,cloudDirty=0,cloudBusy=0,cloudVerified=false,cloudHold=false,pickBusy=false;
 const CLOUD={pid:'multigame-949d1',key:'AIzaSyBu18rINEf4s4GRdlAsBoVFmKo0r7UAxRU',gid:C.key.indexOf('mult')>=0?'multb':'frac'};
 const cloudUrl=(cls,no)=>`https://firestore.googleapis.com/v1/projects/${CLOUD.pid}/databases/(default)/documents/saves/${CLOUD.gid}_c${cls}n${no}`;
 async function cloudGet(cls,no){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6000);try{const r=await fetch(cloudUrl(cls,no)+'?key='+CLOUD.key,{signal:ac.signal});if(r.status===404)return{none:true};if(!r.ok)return null;const j=await r.json(),f=j.fields||{};return{t:+((f.t&&f.t.integerValue)||0),d:JSON.parse(f.d.stringValue)}}catch(e){return null}finally{clearTimeout(tm)}}
 async function cloudPush(reset){if(!S.no||!S.cls)return;if(!cloudDirty&&!reset)return;if(cloudBusy&&!reset)return;if(cloudHold&&!reset)return;
  cloudBusy=1;try{
-  if(!cloudVerified&&!reset){const c=await cloudGet(S.cls,S.no);if(c===null){cloudBusy=0;return}if(c.d&&c.t>(S._t||0)){cloudHold=true;cloudBusy=0;toast('다른 기기에 더 새로운 기록이 있어요. 반·번호를 다시 골라 주세요');return}cloudVerified=true}
+  if(!cloudVerified&&!reset){const c=await cloudGet(S.cls,S.no);if(c===null){cloudBusy=0;return}if(c.d&&(offNew||c.t>(S._t||0))){cloudHold=true;cloudBusy=0;toast('다른 기기에 더 새로운 기록이 있어요. 반·번호를 다시 골라 주세요');return}cloudVerified=true}
   const t=S._t||Date.now(),body=JSON.stringify({fields:{d:{stringValue:JSON.stringify(S)},t:{integerValue:String(t)}}});cloudDirty=0;
   const r=await fetch(cloudUrl(S.cls,S.no)+'?key='+CLOUD.key+'&updateMask.fieldPaths=d&updateMask.fieldPaths=t',{method:'PATCH',headers:{'Content-Type':'application/json'},body,keepalive:body.length<60000});if(!r.ok)cloudDirty=1;else if(reset)cloudVerified=true
  }catch(e){cloudDirty=1}finally{cloudBusy=0}}
@@ -501,12 +524,12 @@ addEventListener('pagehide',()=>cloudPush());document.addEventListener('visibili
 async function pickStudent(cls,no){if(pickBusy)return;pickBusy=true;const el=$('codeErr'),btn=$('codeApply');if(el)el.textContent='기록을 불러오는 중…';if(btn)btn.disabled=true;
  try{let sv=null;try{sv=JSON.parse(localStorage.getItem(C.key+':c'+cls+'n'+no))}catch(e){}
   const cl=await cloudGet(cls,no),lt=sv?(+sv._t||0):-1;
-  if(cl===null&&!sv&&!(S.no===no&&S.cls===cls)){if(el)el.textContent='인터넷이 연결되지 않았어요. 연결을 확인하고 다시 눌러 주세요.';beep(false);return}
+  if(cl===null){if(el)el.textContent='인터넷(와이파이)에 연결해야 시작할 수 있어요. 연결을 확인하고 다시 눌러 주세요.';beep(false);return}
   let use=null,from='';if(cl&&cl.d&&cl.t>lt){use=cl.d;from='cloud'}else if(sv){use=sv;from='local'}
-  cloudHold=false;cloudVerified=cl!==null;
+  cloudHold=false;cloudVerified=cl!==null;if(cl!==null)offNew=false;
   if(use){S=Object.assign(blank(),use);S.no=no;S.cls=cls}else{const k={mute:S.mute,music:S.music};if(S.no&&(S.no!==no||S.cls!==cls)){S=blank();Object.assign(S,k)}S.no=no;S.cls=cls}
   save();if(from==='cloud')cloudDirty=0;closeModal();tab='play';hud();drawHome();toast(use?`${cls}반 ${no}번 기록을 이어서 해요! Lv.${lvInfo().l}`:`${cls}반 ${no}번, 반가워요!`);
-  if(cl===null)toast('서버에 연결이 안 돼서 이 기기 기록으로 시작해요')
+  if(cl===null)toast(offNew?'서버에 연결이 안 돼서 이 기기에서 새로 시작해요. 이전 기록이 있다면 인터넷이 될 때 반·번호를 다시 골라 주세요':'서버에 연결이 안 돼서 이 기기 기록으로 시작해요')
  }finally{pickBusy=false;if(btn)btn.disabled=false}}
 {const _f=finish;finish=function(){const r=_f.apply(this,arguments);try{cloudPush()}catch(e){}return r}}
 {const _f=bonusFinish;bonusFinish=function(){const r=_f.apply(this,arguments);try{cloudPush()}catch(e){}return r}}
@@ -517,9 +540,9 @@ function adapt(G){if(G.ad==null){G.ad=0;G.am=G.mist;G.ah=G.hints||0}G.ad++;if(G.
 function newG(id,total,extra){TR=tierOf(id);const G=Object.assign({inf:INF,tier:TR,id,total:INF?INFN:total,idx:0,mist:0,streak:0,pRun:0,best:0,coins:0,perfect:0,say:'',shield:0,t0:Date.now()},extra||{});if(S.items.shield>0){S.items.shield--;G.shield=2;toast('실수 방패 사용! 실수 2번을 막아 줘요')}abilityNewG(G);save();return G}
 function solved(G,kind,perfect,clean){if(clean===undefined)clean=perfect;const s=stat(G.id),k=kstat(kind);s.n++;k.n++;if(perfect){s.p++;G.perfect++;S.perfectCnt++;G.pRun++}else G.pRun=0;G.streak++;G.best=Math.max(G.best,G.streak);S.streakBest=Math.max(S.streakBest,G.streak);
  let c=Math.round(C.stages[G.id-1].coin*(G.inf?3:S.mode==='ch'?2:1)*(clean?1:.6));if(G.streak%5===0){c+=5;cheer(`연속 ${G.streak}번! +5`)}
- let nt='';[c,nt]=abilitySolved(G,c);G.coins+=c;S.coins+=c;addXP(clean?5:3);S.solved++;if(G.inf)S.infN=(S.infN||0)+1;adapt(G);S.bcnt++;mis('solve');if(perfect)mis('perfect',G.pRun,true);if(S.mode==='ch')mis('chal');mis('combo',G.streak,true);checkAch();G.say=pick(['잘했어!','역시 대단해!','척척이네!','좋아, 계속!']);save();hud();friendFx(nt);return c}
+ let nt='';[c,nt]=abilitySolved(G,c);if(G.inf){c=0}else{G.coins+=c;S.coins+=c}addXP(clean?5:3);S.solved++;if(G.inf)S.infN=(S.infN||0)+1;adapt(G);S.bcnt++;mis('solve');if(perfect)mis('perfect',G.pRun,true);if(S.mode==='ch')mis('chal');mis('combo',G.streak,true);checkAch();G.say=pick(['잘했어!','역시 대단해!','척척이네!','좋아, 계속!']);save();hud();friendFx(nt);return c}
 function miss(G,kind){const s=stat(G.id),k=kstat(kind);k.m++;G.streak=0;G.pRun=0;G.say=pick(['괜찮아, 천천히!','다시 해 보자!','할 수 있어!']);if(G.shield>0){G.shield--;toast('실수 방패가 막아 줬어요!');return false}s.m++;G.mist++;hud();return true}
-function head(G,title){const f=curFriend();return`<div class="bar"><button class="btn g" id="back">← 나가기</button><h2>${title} <small class="tier">${TE[G.tier==null?1:G.tier]}${TN[G.tier==null?1:G.tier]}</small></h2><span class="pill" id="mist">실수 ${G.mist}</span></div><div class="dots">${G.inf?`<b style="color:var(--on)">♾️ 무한 모드 ×3 · ${Math.min(G.idx+1,G.total)}/${G.total}</b>`:''}${G.inf?[]:Array.from({length:G.total},(_,i)=>`<i class="${i<G.idx?'on':i===G.idx?'cur':''}"></i>`).join('')}</div><div class="friend">${avatar(f,{body:false})}<div class="fbub"><b style="display:block;font-size:.8em;opacity:.75;margin-bottom:2px">${f.n} 짝꿍</b><span>${G.say||C.hello}</span><small class="pw">${chOf(f.k).em[0]} ${chOf(f.k).t}</small></div></div>`}
+function head(G,title){const f=curFriend();return`<div class="bar"><button class="btn g" id="back">← 나가기</button><h2>${title} <small class="tier">${TE[G.tier==null?1:G.tier]}${TN[G.tier==null?1:G.tier]}</small></h2><span class="pill" id="mist">실수 ${G.mist}</span></div><div class="dots">${G.inf?`<b style="color:var(--on)">♾️ 무한 모드 · ${Math.min(G.idx+1,G.total)}/${G.total}</b>`:''}${G.inf?[]:Array.from({length:G.total},(_,i)=>`<i class="${i<G.idx?'on':i===G.idx?'cur':''}"></i>`).join('')}</div><div class="friend">${avatar(f,{body:false})}<div class="fbub"><b style="display:block;font-size:.8em;opacity:.75;margin-bottom:2px">${f.n} 짝꿍</b><span>${G.say||C.hello}</span><small class="pw">${chOf(f.k).em[0]} ${chOf(f.k).t}</small></div></div>`}
 function hud(){const v=lvInfo();$('lvn').textContent='Lv.'+v.l;$('xpf').style.width=(v.x/v.n*100)+'%';$('lvTitle').textContent=titleOf(v.l);$('coin').textContent=C.coinName+' '+S.coins;$('codePill').textContent=S.no&&S.cls?`${S.cls}반 ${S.no}번`:'반·번호 고르기';$('muteBtn').textContent=S.mute?'효과음 끔':'효과음 켬';$('musicBtn').textContent=S.music?'음악 켬':'음악 끔';const m=$('mist');if(m&&G)m.textContent='실수 '+G.mist}
 
 function pickR(a){return a[Math.floor(Math.random()*a.length)]}
@@ -544,9 +567,9 @@ function finish(G,cb){if(S.mode==='ch'&&!G.inf){S.chc=S.chc||{};S.chc[G.id]=1}co
 let INF=false;
 const infProg=()=>{let a=0,c=0;for(let i=1;i<=SN;i++){if((S.stars[i]||0)>0)a++;if(S.chc&&S.chc[i])c++}return[a,c]};
 const infOK=()=>{const[a,c]=infProg();return a>=SN&&c>=SN};
-function infEnd(G){S.infRuns=(S.infRuns||0)+1;checkAch();save();try{cloudPush()}catch(e){}App.after={retry:infStart,next:()=>{}};openModal(`<h2>♾️ 무한 모드 끝!</h2><p>${G.total}문제를 모두 풀었어요! 실수 ${G.mist}번 · 연속 정답 최고 ${G.best}번</p><div class="rows"><div><span>문제 보상 ×3</span><b>+${G.coins}</b></div></div>${codeBox()}<div class="mact"><button class="btn y" data-a="again">한 번 더</button><button class="btn g" style="background:#eee" data-a="home">처음으로</button></div>`)}
+function infEnd(G){const gm=15+(G.mist===0?5:0),k=(S.infRuns||0)+1,it=(C.infShop||[]).find(x=>x.i===k);S.gem=(S.gem||0)+gm;S.infRuns=k;checkAch();save();try{cloudPush()}catch(e){}App.after={retry:infStart,next:()=>{}};openModal(`<h2>♾️ 무한 모드 끝!</h2><p>${G.total}문제를 모두 풀었어요! 실수 ${G.mist}번 · 연속 정답 최고 ${G.best}번</p><div class="rows"><div><span>무한 훈장 🏅</span><b>+${gm}</b></div><div><span>무한 모드 ${k}회 업적</span><b>달성!</b></div></div><p class="praise"><b>코인 말고, 상점에서 물건을 바로 살 수 있는 업적을 줬어요!</b>이 업적으로 상점에서 무한 모드 전용 아이템을 살 수 있어요.${it?`<br>🎁 새로 열린 전용 아이템: <b>${it.n}</b> (${it.p}훈장)`:''}</p>${codeBox()}<div class="mact"><button class="btn y" data-a="again">한 번 더</button><button class="btn g" style="background:#eee" data-a="home">처음으로</button></div>`)}
 function infStart(){if(!infOK()){toast('연습 모드와 도전 모드를 모든 코스에서 깨야 열려요');return}INF=true;try{App.start(SN)}finally{INF=false}}
-function infCard(){const[a,c]=infProg(),ok=infOK();return`<div class="card2" style="margin-top:12px"><b>♾️ 무한 모드 ×3</b><p class="muted">${ok?`${INFN}문제, 코인 ×3`:`연습 모드와 도전 모드를 모든 코스에서 깨면 열려요. (${INFN}문제, 코인 ×3)`}</p><p class="muted">무한 모드 ${Math.min(S.infRuns||0,INFMAX)}/${INFMAX}회 · 연습 ${a}/${SN} · 도전 ${c}/${SN}</p>${ok?'<button class="btn" data-inf="1">무한 모드 시작</button>':'<button class="btn g" disabled>🔒 아직 잠겨 있어요</button>'}</div>`}
+function infCard(){const[a,c]=infProg(),ok=infOK();return`<div class="card2" style="margin-top:12px"><b>♾️ 무한 모드</b><p class="muted">${ok?`${INFN}문제 · 코인 대신 무한 훈장 🏅 ${S.gem||0}개를 모아요`:`연습 모드와 도전 모드를 모든 코스에서 깨면 열려요. (${INFN}문제)`}</p><p class="muted">코인 말고, 상점에서 물건을 바로 살 수 있는 업적을 줄게요! 이 업적으로 상점에서 무한 모드 전용 아이템을 살 수 있어요.</p><p class="muted">무한 모드 ${Math.min(S.infRuns||0,INFMAX)}/${INFMAX}회 · 연습 ${a}/${SN} · 도전 ${c}/${SN}</p>${ok?'<button class="btn" data-inf="1">무한 모드 시작</button>':'<button class="btn g" disabled>🔒 아직 잠겨 있어요</button>'}</div>`}
 const chOK=id=>id<S.unlocked||(S.stars[id]||0)>0;
 function chGo(id){if(S.mode==='ch'&&!chOK(id)){S.mode='pr';save();toast('먼저 연습 모드로 이 코스를 깨야 도전할 수 있어요. 연습 모드로 시작해요!')}App.start(id)}
 const App={after:null,G:null};let G=null;
@@ -561,9 +584,10 @@ const codeBox=()=>S.no?`<div class="code"><span>${S.no}번 이어하기 코드</
 function codeModal(first){let o='<option value="">번호 고르기</option>';for(let i=1;i<=30;i++)o+=`<option value="${i}" ${S.no===i?'selected':''}>${i}번</option>`;let oc='<option value="">반 고르기</option>';for(let i=1;i<=6;i++)oc+=`<option value="${i}" ${S.cls===i?'selected':''}>3학년 ${i}반</option>`;
  openModal(`<h2>${first?'어서 와요!':'코드로 이어하기'}</h2><p>${first?'내 반과 번호를 골라요. 하던 기록이 있으면 바로 이어져요!':'반과 번호를 고르면 내 기록으로 바뀌어요.'}</p><select id="clsIn" aria-label="반" style="min-height:52px;font-size:20px">${oc}</select> <select id="noIn" aria-label="번호" style="min-height:52px;font-size:20px">${o}</select><p id="codeErr" class="fb bad"></p><div class="mact"><button class="btn" id="codeApply">${first?'시작하기':'선택하기'}</button>${first?'':'<button class="btn g" style="background:#eee" id="codeClose">닫기</button>'}</div>`)}
 /* ---------- 상점 ---------- */
+function infSec(){const R=S.infRuns||0,G=S.gem||0,row=s=>{const own=S.decor.includes(s.k),lock=R<s.i,no=G<s.p;return`<div class="it inf"><div><b>${s.n}</b>${own?'<span class="tag">꾸밈 완료</span>':''}<small>${lock?`무한 모드 ${s.i}회 업적이 있어야 살 수 있어요.`:s.d}</small></div><button class="btn" data-buy="${s.k}" style="font-size:16px;min-height:44px" ${own||lock||no?'disabled':''}>${own?'보유':lock?'🔒 무한 '+s.i+'회':s.p+'🏅'}</button></div>`};return`<h3>♾️ 무한 모드 전용 · 무한 훈장 🏅 ${G}개</h3><p class="muted" style="margin:0 0 6px">코인 말고, 상점에서 물건을 바로 살 수 있는 업적을 줄게요! 무한 모드를 끝낼 때마다 훈장을 받고, 회차 업적이 있어야 전용 아이템을 살 수 있어요.</p>${(C.infShop||[]).map(row).join('')}`}
 function openShop(){const L=lvInfo().l,it=s=>{const own=!s.use&&S.decor.includes(s.k),lock=s.lv&&s.lv>L;return`<div class="it"><div><b>${s.n}</b>${s.use?`<span class="tag">${S.items[s.k]||0}개 보유</span>`:own?'<span class="tag">꾸밈 완료</span>':''}<small>${s.d||(lock?`레벨 ${s.lv}부터 살 수 있어요.`:'꾸미기 그림에 바로 나타나요.')}</small></div><button class="btn" data-buy="${s.k}" style="font-size:17px;min-height:44px" ${own||lock||S.coins<s.p?'disabled':''}>${own?'보유':lock?'Lv.'+s.lv:s.p+C.coinName}</button></div>`};
- openModal(`<h2>${C.shopName}</h2><p><b>${S.coins}</b> ${C.coinName} 있어요</p><div class="shop"><h3>도움 아이템</h3>${C.use.map(it).join('')}<h3>꾸미기 ${S.decor.length}/${C.shop.length}</h3>${C.shop.map(it).join('')}</div><div class="mact"><button class="btn" id="closeShop">닫기</button></div>`)}
-function buy(k){const s=C.use.concat(C.shop).find(x=>x.k===k);if(!s||S.coins<s.p||(s.lv&&s.lv>lvInfo().l))return;S.coins-=s.p;if(s.use)S.items[k]=(S.items[k]||0)+1;else if(!S.decor.includes(k))S.decor.push(k);checkAch();save();beep(true);const sc=$('mbox').scrollTop;openShop();$('mbox').scrollTop=sc;hud();if(scr==='home')drawHome()}
+ openModal(`<h2>${C.shopName}</h2><p><b>${S.coins}</b> ${C.coinName} 있어요</p><div class="shop"><h3>도움 아이템</h3>${C.use.map(it).join('')}<h3>꾸미기 ${S.decor.filter(k=>!/^i\d+$/.test(k)).length}/${C.shop.length}</h3>${C.shop.map(it).join('')}${infSec()}</div><div class="mact"><button class="btn" id="closeShop">닫기</button></div>`)}
+function buy(k){const iv=(C.infShop||[]).find(x=>x.k===k);if(iv){if((S.infRuns||0)<iv.i||(S.gem||0)<iv.p||S.decor.includes(k))return;S.gem-=iv.p;S.decor.push(k);checkAch();save();beep(true);const sc=$('mbox').scrollTop;openShop();$('mbox').scrollTop=sc;hud();if(scr==='home')drawHome();return}const s=C.use.concat(C.shop).find(x=>x.k===k);if(!s||S.coins<s.p||(s.lv&&s.lv>lvInfo().l))return;S.coins-=s.p;if(s.use)S.items[k]=(S.items[k]||0)+1;else if(!S.decor.includes(k))S.decor.push(k);checkAch();save();beep(true);const sc=$('mbox').scrollTop;openShop();$('mbox').scrollTop=sc;hud();if(scr==='home')drawHome()}
 
 /* ---------- 보너스 스테이지 틀 ---------- */
 const SPD=()=>window.__spd||1,GAMES={},BGS={timers:[],ints:[],stop:null,api:null,id:'',sid:1};
@@ -601,7 +625,7 @@ const dayOf=i=>{const k=C.days.findIndex(d=>d&&i+1>=d[0]&&i+1<=d[1]);return k<0?
 function heroLine(){const n=Object.keys(S.stars).filter(k=>S.stars[k]>0).length,H=C.hero,L=H.lines.slice();
  if(!n)L.push(...H.first);else if(n>=SN)L.push(...H.done);else L.push(H.mid(n,SN-n));
  return pickR(L)}
-function heroBubble(){const sc=$('scene');if(!sc||!C.hero)return;sc.style.position='relative';let b=sc.querySelector('.hbub');if(!b){b=document.createElement('div');b.className='hbub';sc.appendChild(b)}b.textContent=heroLine();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function heroBubble(){const sc=$('scene');if(!sc||!C.hero)return;let b=document.getElementById('hbubTop');if(!b){b=document.createElement('div');b.id='hbubTop';b.className='hbub';b.addEventListener('click',()=>{heroBubble();try{beep(true)}catch(e){}});sc.parentNode.insertBefore(b,sc)}b.textContent=heroLine();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function drawHome(){giftCoins();ensureDaily();hud();$('bonusSel').value=String(S.bonusAt);$('scene').innerHTML=S3(C.scene());heroBubble();const md=S.daily.list.some(m=>!m.done);
  $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}${k==='mis'&&md?'<span class="dot"></span>':''}</button>`).join('');
  $('tabBody').innerHTML=({play:tabPlay,dex:tabDex,mis:tabMis,rec:tabRec})[tab]()}
